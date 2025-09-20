@@ -1,6 +1,6 @@
 import React, { useState, useEffect } from 'react';
 import { useParams, useNavigate } from 'react-router-dom';
-import { getBatch } from '../services/blockchainService'; // Use the new function
+import { getBatch } from '../services/blockchainService';
 import './Dashboard.css';
 
 function VerifyPage() {
@@ -22,7 +22,6 @@ function VerifyPage() {
                 setLoading(false);
             }
         };
-
         fetchBatchDetails();
     }, [batchId]);
 
