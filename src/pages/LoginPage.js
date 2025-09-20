@@ -15,7 +15,6 @@ function LoginPage() {
     setError('');
     try {
       const user = await login(email, password);
-      // Store user data in a secure way (e.g., localStorage)
       localStorage.setItem('user', JSON.stringify(user));
       if (user.role === 'staff') {
         navigate('/staff-dashboard');

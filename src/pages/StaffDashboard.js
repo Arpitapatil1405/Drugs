@@ -23,7 +23,6 @@ function StaffDashboard() {
     }
   }, [user, navigate]);
 
-
   const handleMedicineChange = (index, field, value) => {
     const newMedicines = [...medicines];
     newMedicines[index][field] = value;
@@ -45,7 +44,6 @@ function StaffDashboard() {
     setTxHash('');
     setQrValue('');
 
-    // Basic validation for batchId and at least one medicine entry
     if (!batchId.trim()) {
       setMessage('Error: Batch ID cannot be empty.');
       return;
@@ -56,12 +54,12 @@ function StaffDashboard() {
     }
 
     try {
-      const tx = await registerBatch(batchId, medicines); // Pass the array of medicines
+      const tx = await registerBatch(batchId, medicines);
       setTxHash(tx.hash);
       const verificationUrl = `${window.location.origin}/verify/${batchId}`;
       setQrValue(verificationUrl);
       setMessage(`Batch registered successfully! Transaction Hash: ${tx.hash}`);
-      // Optionally clear form after successful registration
+
       setBatchId('');
       setMedicines([{ name: '', manufacturingDate: '', expiryDate: '', quantity: '' }]);
 

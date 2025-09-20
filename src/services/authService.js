@@ -1,6 +1,3 @@
-// This is a mock authentication service that uses localStorage for persistence.
-
-// Load initial users from localStorage or start with a default set.
 const loadUsers = () => {
     const storedUsers = localStorage.getItem('mockUsers');
     return storedUsers ? JSON.parse(storedUsers) : {
@@ -9,7 +6,6 @@ const loadUsers = () => {
     };
 };
 
-// Save the current user data to localStorage.
 const saveUsers = (users) => {
     localStorage.setItem('mockUsers', JSON.stringify(users));
 };
@@ -37,7 +33,7 @@ export const signup = async (email, password, role) => {
                 return reject(new Error('User already exists'));
             }
             users[email] = { password, role };
-            saveUsers(users); // Persist the new user
+            saveUsers(users);
             console.log(`New user ${email} signed up with role: ${role}`);
             resolve({ email, role });
         }, 500);

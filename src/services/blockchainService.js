@@ -1,14 +1,8 @@
-// This service now makes network requests to a simple backend API
+// This service makes network requests to a simple backend API
 // instead of using the browser's local storage.
 
-// The base URL will be your Vercel deployment URL (e.g., https://your-project.vercel.app)
 const API_BASE_URL = window.location.origin;
 
-/**
- * Registers a new medicine batch via a backend API.
- * @param {string} batchId The unique ID for the batch.
- * @param {Array<Object>} medicines An array of medicine objects to be stored.
- */
 export const registerBatch = async (batchId, medicines) => {
     try {
         const response = await fetch(`${API_BASE_URL}/api/batches?batchId=${batchId}`, {
@@ -33,26 +27,21 @@ export const registerBatch = async (batchId, medicines) => {
     }
 };
 
-/**
- * Retrieves a full batch object from the backend API.
- * @param {string} batchId The unique ID of the batch to retrieve.
- * @returns {Promise<Object>} The full batch object, including medicines and status.
- */
 export const getBatch = async (batchId) => {
     try {
         const response = await fetch(`${API_BASE_URL}/api/batches?batchId=${batchId}`);
-        const data = await response.json();
-
+        
         if (response.status === 404) {
-            // If the batch is not found, we handle this as an expected error.
-            throw new Error("Batch not found.");
+          throw new Error("Batch not found.");
         }
-        
+
         if (!response.ok) {
-            throw new Error(data.error || 'Failed to fetch batch data.');
+            const errorData = await response.json();
+            throw new Error(errorData.error || 'Failed to fetch batch data');
         }
+
+        const data = await response.json();
         
-        // This is a simple mock check for expiration based on the fetched data.
         let currentStatus = data.status;
         const now = new Date();
         const isExpired = data.medicines.some(med => new Date(med.expiryDate) < now);
@@ -69,14 +58,10 @@ export const getBatch = async (batchId) => {
     }
 };
 
-/**
- * Updates a batch's status to "Recalled" via the backend API.
- * @param {string} batchId The unique ID of the batch to recall.
- */
 export const setRecalled = async (batchId) => {
     try {
         const response = await fetch(`${API_BASE_URL}/api/batches?batchId=${batchId}`, {
-            method: 'PATCH', // Using PATCH to update the status
+            method: 'PATCH',
             headers: {
                 'Content-Type': 'application/json'
             },
